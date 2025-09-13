@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu - Spice and Slice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html" class="active">Menu</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="cart.html">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+    <li><a href="reservation.html">Reserve</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>Our Menu</h1>
+</header>
+
+<section id="menu">
+  <!-- Repeat this block for each item -->
+  <div class="item">
+    <img src="download (3).jpg" alt="Margherita Pizza">
+    <h2>Chessy Pizza</h2>
+    <p class="price">$10.00</p>
+    <label>Spice: 
+      <select>
+        <option>Mild</option>
+        <option>Medium</option>
+        <option>Hot</option>
+      </select>
+    </label>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="item">
+    <img src="images.jpg" alt="Instant Noodles">
+    <h2>Instant Noodles</h2>
+    <p class="price">$6.00</p>
+    <label>Spice: 
+      <select>
+        <option>Mild</option>
+        <option>Medium</option>
+        <option>Hot</option>
+      </select>
+    </label>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="item">
+    <img src="download (4).jpg" alt="Garlic Bread">
+    <h2>Garlic Bread</h2>
+    <p class="price">$4.00</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="item">
+    <img src="download (7).jpg" alt="Soft Drinks">
+    <h2>Soft Drinks</h2>
+    <p class="price">$2.50</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="item">
+    <img src="download (6).jpg" alt="Milkshakes">
+    <h2>Milkshakes</h2>
+    <p class="price">$5.00</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="item">
+    <img src="download (2).jpg" alt="Chocolate Lava Cake">
+    <h2>Chocolate Lava Cake</h2>
+    <p class="price">$7.00</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="item">
+    <img src="download (1).jpg" alt="Melon Bread">
+    <h2>Melon Bread</h2>
+    <p class="price">$3.00</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="item">
+    <img src="download.jpg" alt="Mozzarella Sticks">
+    <h2>Mozzarella Sticks</h2>
+    <p class="price">$6.50</p>
+    <button>Add to Cart</button>
+  </div>
+</section>
+
+<footer>
+  <p>📍 123 Flavor Street, Food City</p>
+  <p>🕒 Open Daily: 10 AM - 11 PM</p>
+  <p>&copy; 2025 Spice and Slice. All Rights Reserved.</p>
+</footer>
+
+<script>
+const buttons = document.querySelectorAll('.item button');
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    const item = button.parentElement;
+    const name = item.querySelector('h2').textContent;
+    const price = parseFloat(item.querySelector('.price').textContent.replace('$',''));
+    const spiceSelect = item.querySelector('select');
+    const spice = spiceSelect ? spiceSelect.value : 'No spice';
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push({ name, price, spice });
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    alert(`${name} added to cart!`);
+  });
+});
+
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  document.getElementById('cart-count').textContent = cart.length;
+}
+updateCartCount();
+</script>
+</body>
+</html>

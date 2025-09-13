@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice and Slice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+      <li><a href="reservation.html">Reserve</a></li>
+    </ul>
+  </nav>
+
+  <header style="background-image: url('360_F_292203735_CSsyqyS6A4Z9Czd4Msf7qZEhoxjpzZl1.jpg'); background-size: cover; background-position: center;">
+    <h1>Welcome to Spice and Slice</h1>
+    <p>Delicious flavors, perfect slices</p>
+    <a href="menu.html"><button>Explore Menu</button></a>
+  </header>
+
+  <section>
+    <h2>Why Choose Us?</h2>
+    <p>Fresh ingredients, fast service, and unforgettable taste. Experience our pizzas, noodles, and more!</p>
+  </section>
+
+  <footer>
+    <p>📍 123 Flavor Street, Food City</p>
+    <p>🕒 Open Daily: 10 AM - 11 PM</p>
+    <p>&copy; 2025 Spice and Slice. All Rights Reserved.</p>
+  </footer>
+
+<script>
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  document.getElementById('cart-count').textContent = cart.length;
+}
+updateCartCount();
+</script>
+</body>
+</html>
+
